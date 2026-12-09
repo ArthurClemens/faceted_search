@@ -51,15 +51,16 @@ defmodule Fase.MixProject do
 
   defp deps do
     [
+      {:ecto_sql, "~> 3.15"},
+      {:flop, "~> 0.29"},
+      {:nimble_options, "~> 1.1"},
+      {:postgrex, "~> 0.23"},
+      # dev / test
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev], runtime: false},
-      {:ecto_sql, "~> 3.13"},
       {:ex_doc, "~> 0.40", only: :dev, runtime: false},
       {:ex_machina, "~> 2.8", only: :test},
-      {:flop, "~> 0.26"},
-      {:nimble_options, "~> 1.1"},
-      {:postgrex, "~> 0.22"},
-      {:sobelow, "~> 0.14", only: [:dev, :test], runtime: false}
+      {:sobelow, "~> 0.19", only: [:dev, :test], runtime: false}
     ]
   end
 

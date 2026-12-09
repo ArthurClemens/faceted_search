@@ -61,6 +61,7 @@ defmodule Fase do
         })
 
       use Ecto.Schema
+      use Flop.Schema
 
       use Fase.Internal.Types,
         include: [
@@ -74,15 +75,14 @@ defmodule Fase do
 
       @primary_key false
 
-      @derive {
-        Flop.Schema,
+      @flop_options [
         filterable: filterable_fields_option,
         adapter_opts: [
           custom_fields: custom_field_options
         ],
         sortable: sortable_option,
         default_order: default_order
-      }
+      ]
 
       schema "fase_document" do
         field(:id, :string)
